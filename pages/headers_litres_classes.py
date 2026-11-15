@@ -4,7 +4,6 @@ import re
 class HeaderPage:
     def __init__(self, page:Page):
         self.page = page
-        self.url = "https://www.litres.ru"
 
         #Логотип
         self.logo = page.get_by_test_id("header--logo")
@@ -26,7 +25,7 @@ class HeaderPage:
         self.login_button = page.get_by_role("link", name = "Войти")
 
     def open(self, path: str = "/"):
-        self.page.goto(f"{self.url}{path}")
+        self.page.goto(path)
 
     def top_search_input(self, book_name: str):
         self.top_search_trigger.click()

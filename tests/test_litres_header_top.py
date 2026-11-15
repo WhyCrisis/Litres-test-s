@@ -15,7 +15,7 @@ def load_books():
 class TestHeaderBar:
 
     def test_logo(self, header: HeaderPage, page: Page):
-        header.open("/popular/")
+        header.open("popular/")
         header.logo.click()
         #Проверка
         expect(page).to_have_url("https://www.litres.ru/")
