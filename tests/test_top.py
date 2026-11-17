@@ -1,5 +1,5 @@
 from playwright.sync_api import expect, Page
-from pages.headers_litres_classes import HeaderPage, HeaderCatalogPage
+from pages.headers_classes import HeaderPage, HeaderCatalogPage
 from pathlib import Path
 import ast
 import pytest

@@ -1,4 +1,4 @@
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
 import re
 
 class HeaderPage:
@@ -34,29 +34,12 @@ class HeaderPage:
 
     def use(self, component_class):
         return component_class(self.page)
+
 class HeaderCatalogPage:
     def __init__(self, page:Page):
         self.scope = page.get_by_test_id ("popup__genreContainer--wrapper")
         self.columns = self.scope.locator(".yCj_CG_column")
 
-    def wait_catalog_menu_opened(self):
-        expect(self.scope).to_be_visible(timeout=7000)
-        return self
-    
-    def verify_columns_structure(self):
-        all_columns = self.columns.all()
-        assert len(all_columns) > 0, "Columns not found!"
-
-        for column in all_columns:
-            expect(column).to_be_visible()
-            title = (column).get_by_test_id("popup__genreTitle")
-
-            expect(title).to_be_visible()
-            expect(title).not_to_be_empty()
-            expect(title).to_have_attribute("href", re.compile(r"^/.+/$"))
-        return self
-
-
-    def expected_genres_count(self, expected_count: int):
-        expect(self.columns).to_have_count(expected_count)
+    def wait_catalog_menu_opened(self, timeout: int = 7000):
+        self.scope.wait_for(state= "visible", timeout=timeout)
         return self
