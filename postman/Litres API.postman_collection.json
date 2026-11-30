@@ -1,0 +1,115 @@
+{
+  "info": {
+    "_postman_id": "84ae6511-a75c-43f2-9b69-a2933a103d8b",
+    "name": "Litres API",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60485968",
+    "_collection_link": "https://go.postman.co/collection/60485968-84ae6511-a75c-43f2-9b69-a2933a103d8b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Основной мок дата тест на данных позитивных и не очень",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const currentWord = pm.variables.get(\"searchQuery\");",
+              "const jsonData = pm.response.json();",
+              "",
+              "",
+              "if (pm.response.code !== 200) {",
+              "    pm.test(\"❌ Ошибка сервера (\" + pm.response.code + \") на запрос '\" + currentWord + \"'\", function () {",
+              "        pm.expect.fail(\"Сервер отклонил запрос со статусом \" + pm.response.code);",
+              "    });",
+              "} ",
+              "// Если статус 200 — проверяем, нашлись ли книги",
+              "else if (jsonData.payload.data.length > 0) {",
+              "    pm.test(\"По запросу '\" + currentWord + \"' найдено книг: \" + jsonData.payload.data.length, function () {",
+              "        pm.expect(true).to.be.true;",
+              "    });",
+              "} ",
+              "else {",
+              "    pm.test(\"⚠️ По запросу '\" + currentWord + \"' пришёл пустой массив (0 книг)\", function () {",
+              "        pm.expect.fail(\"Сервер вернул пустой список data: []\");",
+              "    });",
+              "}",
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const words = [",
+              "    \"book\",",
+              "    \"laptop\",",
+              "    \"tablet\",",
+              "    \"perfume\",",
+              "    \"PlayStation\",",
+              "    \"CD\",",
+              "    \"Graphic Card\",",
+              "    \"smartphone\",",
+              "    \"sad\",",
+              "    \"     \",",
+              "    \"happy\",",
+              "    \"123123123123\",",
+              "    \"👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦\",",
+              "    \"-+-+!~*//5489%!@#$%^&*())++--_-\",",
+              "    \"今天天气很好阳光温暖我早上喝了杯热茶然后去公园散步。\"",
+              "];",
+              "",
+              "// Узнаём номер текущего круга (итерации) и берём нужное слово",
+              "const currentIndex = pm.info.iteration;",
+              "const currentWord = words[currentIndex];",
+              "",
+              "// Подставляем его в переменную searchQuery",
+              "pm.variables.set(\"searchQuery\", currentWord);",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "api.litres.ru/foundation/api/search?q={{searchQuery}}&types=text_book",
+          "host": [
+            "api",
+            "litres",
+            "ru"
+          ],
+          "path": [
+            "foundation",
+            "api",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "{{searchQuery}}"
+            },
+            {
+              "key": "types",
+              "value": "text_book"
+            }
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "bookId",
+      "value": ""
+    }
+  ]
+}
