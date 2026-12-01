@@ -60,14 +60,3 @@ class TestHeaderBar:
         header.login_button.click()
         #Проверка
         expect(page.get_by_test_id("auth__title")).to_be_visible()
-
-
-#Временные проверки выполняемые вне теста
-    @pytest.mark.parametrize("expected_count", [genres_to_be])
-    def test_check_title_box(self, header: HeaderPage, expected_count: int):
-        header.open()
-        header.catalog_genres.click()
-        (header.use(HeaderCatalogPage)
-            .wait_catalog_menu_opened()
-            .expected_genres_count(expected_count)
-            .verify_columns_structure())
