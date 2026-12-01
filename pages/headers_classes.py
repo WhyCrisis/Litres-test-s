@@ -43,3 +43,6 @@ class HeaderCatalogPage:
     def wait_catalog_menu_opened(self, timeout: int = 7000):
         self.scope.wait_for(state= "visible", timeout=timeout)
         return self
+
+    def get_column_title(self, column):
+        return column.get_by_test_id("popup__genreTitle")
